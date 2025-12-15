@@ -23,27 +23,27 @@ const Education = () => {
 
   const certifications = [
     {
-      title: "Full Stack Web Development",
-      issuer: "Udemy",
-      year: "2023",
+      title: "None",
+      issuer: "-",
+      year: "-",
       icon: FaCertificate,
     },
     {
-      title: "React Advanced Patterns",
-      issuer: "Frontend Masters",
-      year: "2023",
+      title: "None",
+      issuer: "-",
+      year: "-",
       icon: FaCertificate,
     },
     {
-      title: "AWS Certified Developer",
-      issuer: "Amazon Web Services",
-      year: "2022",
+      title: "None",
+      issuer: "-",
+      year: "-",
       icon: FaAward,
     },
     {
-      title: "JavaScript Algorithms",
-      issuer: "freeCodeCamp",
-      year: "2022",
+      title: "None",
+      issuer: "-",
+      year: "-",
       icon: FaCertificate,
     },
   ];

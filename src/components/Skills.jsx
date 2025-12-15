@@ -7,28 +7,28 @@ const Skills = () => {
     {
       title: "Frontend Development",
       skills: [
-        { name: "React.js", level: 90, icon: FaReact, color: "from-cyan-400 to-blue-500" },
-        { name: "JavaScript", level: 85, icon: FaJs, color: "from-yellow-400 to-orange-500" },
-        { name: "TypeScript", level: 80, icon: SiTypescript, color: "from-blue-500 to-blue-700" },
-        { name: "HTML5", level: 95, icon: FaHtml5, color: "from-orange-500 to-red-500" },
-        { name: "CSS3", level: 90, icon: FaCss3Alt, color: "from-blue-400 to-blue-600" },
-        { name: "Tailwind CSS", level: 88, icon: SiTailwindcss, color: "from-teal-400 to-cyan-500" },
+        { name: "React.js", level: 30, icon: FaReact, color: "from-cyan-400 to-blue-500" },
+        { name: "JavaScript", level: 50, icon: FaJs, color: "from-yellow-400 to-orange-500" },
+        { name: "TypeScript", level: 0, icon: SiTypescript, color: "from-blue-500 to-blue-700" },
+        { name: "HTML", level: 75, icon: FaHtml5, color: "from-orange-500 to-red-500" },
+        { name: "CSS", level: 5, icon: FaCss3Alt, color: "from-blue-400 to-blue-600" },
+        { name: "Tailwind CSS", level: 40, icon: SiTailwindcss, color: "from-teal-400 to-cyan-500" },
       ],
     },
     {
       title: "Backend Development",
       skills: [
-        { name: "Node.js", level: 82, icon: FaNodeJs, color: "from-green-500 to-green-700" },
-        { name: "Express.js", level: 80, icon: SiExpress, color: "from-gray-600 to-gray-800" },
-        { name: "MongoDB", level: 75, icon: SiMongodb, color: "from-green-400 to-green-600" },
-        { name: "Python", level: 70, icon: FaPython, color: "from-blue-400 to-yellow-400" },
+        { name: "Node.js", level: 40, icon: FaNodeJs, color: "from-green-500 to-green-700" },
+        { name: "Express.js", level: 0, icon: SiExpress, color: "from-gray-600 to-gray-800" },
+        { name: "MongoDB", level: 0, icon: SiMongodb, color: "from-green-400 to-green-600" },
+        { name: "Python", level: 60, icon: FaPython, color: "from-blue-400 to-yellow-400" },
       ],
     },
     {
       title: "Tools & Others",
       skills: [
-        { name: "Git", level: 85, icon: FaGitAlt, color: "from-orange-500 to-red-600" },
-        { name: "Figma", level: 78, icon: FaFigma, color: "from-purple-500 to-pink-500" },
+        { name: "Git", level: 70, icon: FaGitAlt, color: "from-orange-500 to-red-600" },
+        { name: "Figma", level: 40, icon: FaFigma, color: "from-purple-500 to-pink-500" },
       ],
     },
   ];
@@ -163,7 +163,7 @@ const Skills = () => {
             }}
             className="inline-block"
           >
-            <div className="text-6xl">🚀</div>
+            <div className="text-6xl"></div>
           </motion.div>
         </motion.div>
       </div>

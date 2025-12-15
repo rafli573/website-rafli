@@ -84,7 +84,7 @@ const Home = () => {
                 repeatType: "reverse",
               }}
             >
-              Web Developer & Designer
+              Informatics Engineering
             </motion.p>
             <p className="text-lg text-gray-400 max-w-2xl mx-auto">Passionate about creating beautiful and functional web experiences</p>
           </motion.div>

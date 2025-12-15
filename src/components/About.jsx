@@ -1,8 +1,40 @@
-import { motion } from "framer-motion";
+import { useState, useRef } from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { FaUser, FaEnvelope, FaPhone, FaMapMarkerAlt, FaDownload } from "react-icons/fa";
 import ProfileImage from "../assets/2 BIRU.jpg";
 
 const About = () => {
+  const [isDragging, setIsDragging] = useState(false);
+  const cardRef = useRef(null);
+
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const rotateX = useSpring(useTransform(mouseY, [-300, 300], [15, -15]), {
+    stiffness: 300,
+    damping: 30,
+  });
+  const rotateY = useSpring(useTransform(mouseX, [-300, 300], [-15, 15]), {
+    stiffness: 300,
+    damping: 30,
+  });
+
+  const handleMouseMove = (e) => {
+    if (!cardRef.current || isDragging) return;
+
+    const rect = cardRef.current.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    mouseX.set(e.clientX - centerX);
+    mouseY.set(e.clientY - centerY);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
   const personalInfo = [
     { icon: FaUser, label: "Name", value: "Rafli Lutful Hakim" },
     { icon: FaEnvelope, label: "Email", value: "raflilutfulhakim@gmail.com" },
@@ -11,10 +43,10 @@ const About = () => {
   ];
 
   const stats = [
-    { number: "3+", label: "Years Experience" },
-    { number: "50+", label: "Projects Completed" },
-    { number: "30+", label: "Happy Clients" },
-    { number: "10+", label: "Awards Won" },
+    { number: "0", label: "Years Experience" },
+    { number: "1", label: "Projects Completed" },
+    { number: "0", label: "Happy Clients" },
+    { number: "0", label: "Awards Won" },
   ];
 
   return (
@@ -33,21 +65,121 @@ const About = () => {
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-12 items-center">
-          <motion.div initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }} className="relative">
-            <motion.div animate={{ rotate: [0, 5, 0, -5, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} className="relative w-full max-w-md mx-auto">
-              <div className="aspect-square rounded-2xl overflow-hidden border-4 border-purple-500 shadow-2xl relative group">
-                <img src={ProfileImage} alt="Profile" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                <div className="absolute inset-0 bg-gradient-to-t from-purple-900/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              </div>
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="relative flex justify-center"
+            onMouseMove={handleMouseMove}
+            onMouseLeave={handleMouseLeave}
+          >
+            <motion.div
+              ref={cardRef}
+              drag
+              dragConstraints={{ left: -100, right: 100, top: -100, bottom: 100 }}
+              dragElastic={0.1}
+              dragTransition={{ bounceStiffness: 300, bounceDamping: 20 }}
+              onDragStart={() => setIsDragging(true)}
+              onDragEnd={() => setIsDragging(false)}
+              style={{
+                rotateX: isDragging ? 0 : rotateX,
+                rotateY: isDragging ? 0 : rotateY,
+                transformStyle: "preserve-3d",
+              }}
+              whileHover={{ scale: 1.02 }}
+              className="relative w-full max-w-sm cursor-grab active:cursor-grabbing"
+            >
+              <motion.div
+                className="absolute inset-0 bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 rounded-3xl blur-2xl opacity-40"
+                animate={{
+                  opacity: [0.3, 0.5, 0.3],
+                  scale: [1, 1.05, 1],
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              />
 
-              <div className="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full opacity-50 blur-xl"></div>
-              <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-gradient-to-br from-purple-500 to-pink-600 rounded-full opacity-50 blur-xl"></div>
+              <motion.div className="relative bg-gradient-to-br from-gray-800 to-gray-900 rounded-3xl p-1 shadow-2xl border border-purple-500/30" style={{ transformStyle: "preserve-3d" }}>
+                <div className="bg-gradient-to-br from-blue-600/90 to-purple-700/90 backdrop-blur-sm rounded-3xl p-6">
+                  <motion.div
+                    className="relative mb-4 rounded-2xl overflow-hidden border-4 border-white/20 shadow-xl"
+                    style={{
+                      transform: "translateZ(50px)",
+                      transformStyle: "preserve-3d",
+                    }}
+                  >
+                    <img src={ProfileImage} alt="Profile" className="w-full aspect-[3/4] object-cover" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+
+                    <motion.div
+                      className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full shadow-lg"
+                      animate={{
+                        y: [0, -5, 0],
+                      }}
+                      transition={{
+                        duration: 2,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }}
+                    >
+                      <span className="text-purple-600 font-bold text-sm">Available</span>
+                    </motion.div>
+                  </motion.div>
+
+                  <motion.div
+                    style={{
+                      transform: "translateZ(30px)",
+                      transformStyle: "preserve-3d",
+                    }}
+                  >
+                    <h3 className="text-white text-2xl font-bold mb-1">Rafli Lutful Hakim</h3>
+                    <p className="text-blue-200 text-sm mb-2">Informatics Engineering</p>
+
+                    <div className="flex gap-4 mb-4">
+                      <div className="text-center">
+                        <p className="text-white font-bold text-lg">1+</p>
+                        <p className="text-blue-200 text-xs">Projects</p>
+                      </div>
+                      <div className="text-center">
+                        <p className="text-white font-bold text-lg">0</p>
+                        <p className="text-blue-200 text-xs">Years Exp</p>
+                      </div>
+                    </div>
+                  </motion.div>
+
+                  <motion.div
+                    className="flex gap-2"
+                    style={{
+                      transform: "translateZ(20px)",
+                      transformStyle: "preserve-3d",
+                    }}
+                  >
+                    <motion.button whileHover={{ scale: 1.05, translateZ: 10 }} whileTap={{ scale: 0.95 }} className="flex-1 bg-white text-purple-600 py-2 px-4 rounded-xl font-semibold text-sm shadow-lg">
+                      Follow
+                    </motion.button>
+                    <motion.button whileHover={{ scale: 1.05, translateZ: 10 }} whileTap={{ scale: 0.95 }} className="flex-1 bg-purple-800 text-white py-2 px-4 rounded-xl font-semibold text-sm border border-white/20 shadow-lg">
+                      Message
+                    </motion.button>
+                  </motion.div>
+
+                  <motion.p className="text-center text-blue-200 text-xs mt-3 opacity-60" animate={{ opacity: [0.4, 0.8, 0.4] }} transition={{ duration: 2, repeat: Infinity }}>
+                    Drag me around!
+                  </motion.p>
+                </div>
+              </motion.div>
+
+              <div className="absolute -top-4 -right-4 w-20 h-20 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full opacity-30 blur-xl"></div>
+              <div className="absolute -bottom-4 -left-4 w-24 h-24 bg-gradient-to-br from-purple-500 to-pink-600 rounded-full opacity-30 blur-xl"></div>
             </motion.div>
           </motion.div>
 
           <motion.div initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }}>
             <h3 className="text-3xl font-bold text-white mb-4">
-              I'm a <span className="text-purple-400">Web Developer</span>
+              I'm a <span className="text-purple-400">Rafli Lutful Hakim</span>
             </h3>
 
             <p className="text-gray-400 mb-6 leading-relaxed">"Technology is just a tool, positive and negative depending on who uses it."</p>
@@ -77,7 +209,6 @@ const About = () => {
               ))}
             </div>
 
-            {/* Download CV Button dengan Link */}
             <a href="/CV_RAFLI LUTFUL HAKIM.pdf" download="CV_Rafli_Lutful_Hakim.pdf" target="_blank" rel="noopener noreferrer">
               <motion.button
                 whileHover={{ scale: 1.05 }}

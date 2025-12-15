@@ -9,9 +9,7 @@ const Contact = () => {
     message: "",
   });
 
-  // ⚠️ GANTI NOMOR WHATSAPP ANDA DI SINI
-  // Format: 628xxx (tanpa tanda + dan tanpa spasi)
-  const whatsappNumber = "6285800282749"; // Contoh: "628123456789"
+  const whatsappNumber = "6285800282749";
 
   const handleChange = (e) => {
     setFormData({
@@ -23,23 +21,18 @@ const Contact = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // Validasi form tidak boleh kosong
     if (!formData.name || !formData.email || !formData.subject || !formData.message) {
       alert("Please fill all fields!");
       return;
     }
 
-    // Format pesan WhatsApp dengan encoding yang benar
     const message = `*Hi! I'm ${formData.name}*\n\n` + `📧 *Email:* ${formData.email}\n` + `📝 *Subject:* ${formData.subject}\n\n` + `*Message:*\n${formData.message}`;
 
-    // Encode pesan untuk URL
     const encodedMessage = encodeURIComponent(message);
 
-    // Buka WhatsApp di tab baru
     const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
     window.open(whatsappURL, "_blank");
 
-    // Reset form setelah 1 detik
     setTimeout(() => {
       setFormData({ name: "", email: "", subject: "", message: "" });
     }, 1000);
@@ -211,12 +204,10 @@ const Contact = () => {
               </div>
             </form>
 
-            {/* Info Box */}
             <div className="mt-4 p-4 bg-green-500/10 border border-green-500/30 rounded-lg text-green-400 text-sm text-center animate-fadeIn">💬 Message will be sent directly to WhatsApp</div>
           </div>
         </div>
 
-        {/* Footer */}
         <div className="mt-20 pt-8 border-t border-gray-800 text-center animate-fadeIn" style={{ animationDelay: "0.6s" }}>
           <p className="text-gray-400">
             Made with <span className="text-red-500"></span> by <span className="text-purple-400 font-semibold">raflillh</span>
